@@ -1,0 +1,272 @@
+{
+  "version": "0.6.0",
+  "model": "scripted-test-double",
+  "mode": "edit",
+  "task": "A regression has been introduced into the combat/training-dummy interaction. Inspect the project, determine the cause, and fix it. Make the smallest appropriate change. Use available build/test tools to verify the result.",
+  "status": "verified",
+  "reason": "Git audit and every configured build/test passed",
+  "calls": 4,
+  "tool_calls": 4,
+  "patches": 2,
+  "empty_responses": 0,
+  "prompt_tokens": 492,
+  "generated_tokens": 40,
+  "generation_budget_used": 40,
+  "ollama_seconds": 0.0,
+  "prompt_eval_seconds": 0.0,
+  "generation_seconds": 0.0,
+  "load_seconds": 0.0,
+  "baseline": {
+    "passed": false,
+    "audit_required": false,
+    "audit_passed": null,
+    "diff": "Not requested (standalone/baseline test run)",
+    "results": [
+      {
+        "target": "WeaponTests",
+        "stage": "build",
+        "passed": true,
+        "exit_code": 0,
+        "output": "",
+        "seconds": 0.619
+      },
+      {
+        "target": "WeaponTests",
+        "stage": "test",
+        "passed": false,
+        "exit_code": 1,
+        "output": "FAIL: weapon fired while reloading\n",
+        "seconds": 0.009
+      },
+      {
+        "target": "PlayerTests",
+        "stage": "build",
+        "passed": true,
+        "exit_code": 0,
+        "output": "",
+        "seconds": 0.467
+      },
+      {
+        "target": "PlayerTests",
+        "stage": "test",
+        "passed": true,
+        "exit_code": 0,
+        "output": "PASS: sprinting stops for overshoot and exact-zero stamina depletion\n",
+        "seconds": 0.008
+      },
+      {
+        "target": "TrainingDummyTests",
+        "stage": "build",
+        "passed": true,
+        "exit_code": 0,
+        "output": "",
+        "seconds": 0.516
+      },
+      {
+        "target": "TrainingDummyTests",
+        "stage": "test",
+        "passed": true,
+        "exit_code": 0,
+        "output": "PASS: training dummy respawn and damage behavior\n",
+        "seconds": 0.003
+      },
+      {
+        "target": "CombatSystemTests",
+        "stage": "build",
+        "passed": true,
+        "exit_code": 0,
+        "output": "",
+        "seconds": 0.978
+      },
+      {
+        "target": "CombatSystemTests",
+        "stage": "test",
+        "passed": false,
+        "exit_code": -6,
+        "output": "CombatSystemTests.exe: /tmp/localai-portfolio-example-1dulcb2a/case/workspace/CombatSystemTests.cpp:27: int main(): Assertion `!Attacked' failed.\n",
+        "seconds": 0.011
+      }
+    ]
+  },
+  "verifications": [
+    {
+      "passed": false,
+      "audit_required": true,
+      "audit_passed": true,
+      "diff": "diff --git a/Weapon.cpp b/Weapon.cpp\nindex bd02061..f59baa0 100644\n--- a/Weapon.cpp\n+++ b/Weapon.cpp\n@@ -1,7 +1,7 @@\n #include \"Weapon.h\"\n \n bool Fire(Weapon& W) {\n-    if (W.IsReloading && W.Ammo <= 0) return false;\n+    if (W.IsReloading) return false;\n     W.Ammo -= 1;\n     return true;\n }\n",
+      "results": [
+        {
+          "target": "WeaponTests",
+          "stage": "build",
+          "passed": true,
+          "exit_code": 0,
+          "output": "",
+          "seconds": 0.467
+        },
+        {
+          "target": "WeaponTests",
+          "stage": "test",
+          "passed": true,
+          "exit_code": 0,
+          "output": "PASS: weapon cannot fire while reloading\n",
+          "seconds": 0.004
+        },
+        {
+          "target": "PlayerTests",
+          "stage": "build",
+          "passed": true,
+          "exit_code": 0,
+          "output": "",
+          "seconds": 0.698
+        },
+        {
+          "target": "PlayerTests",
+          "stage": "test",
+          "passed": true,
+          "exit_code": 0,
+          "output": "PASS: sprinting stops for overshoot and exact-zero stamina depletion\n",
+          "seconds": 0.003
+        },
+        {
+          "target": "TrainingDummyTests",
+          "stage": "build",
+          "passed": true,
+          "exit_code": 0,
+          "output": "",
+          "seconds": 0.828
+        },
+        {
+          "target": "TrainingDummyTests",
+          "stage": "test",
+          "passed": true,
+          "exit_code": 0,
+          "output": "PASS: training dummy respawn and damage behavior\n",
+          "seconds": 0.004
+        },
+        {
+          "target": "CombatSystemTests",
+          "stage": "build",
+          "passed": true,
+          "exit_code": 0,
+          "output": "",
+          "seconds": 0.571
+        },
+        {
+          "target": "CombatSystemTests",
+          "stage": "test",
+          "passed": false,
+          "exit_code": -6,
+          "output": "CombatSystemTests.exe: /tmp/localai-portfolio-example-1dulcb2a/case/workspace/CombatSystemTests.cpp:27: int main(): Assertion `!Attacked' failed.\n",
+          "seconds": 0.004
+        }
+      ]
+    },
+    {
+      "passed": true,
+      "audit_required": true,
+      "audit_passed": true,
+      "diff": "diff --git a/Weapon.cpp b/Weapon.cpp\nindex bd02061..71572f5 100644\n--- a/Weapon.cpp\n+++ b/Weapon.cpp\n@@ -1,7 +1,7 @@\n #include \"Weapon.h\"\n \n bool Fire(Weapon& W) {\n-    if (W.IsReloading && W.Ammo <= 0) return false;\n+    if (W.IsReloading || W.Ammo <= 0) return false;\n     W.Ammo -= 1;\n     return true;\n }\n",
+      "results": [
+        {
+          "target": "WeaponTests",
+          "stage": "build",
+          "passed": true,
+          "exit_code": 0,
+          "output": "",
+          "seconds": 0.771
+        },
+        {
+          "target": "WeaponTests",
+          "stage": "test",
+          "passed": true,
+          "exit_code": 0,
+          "output": "PASS: weapon cannot fire while reloading\n",
+          "seconds": 0.004
+        },
+        {
+          "target": "PlayerTests",
+          "stage": "build",
+          "passed": true,
+          "exit_code": 0,
+          "output": "",
+          "seconds": 0.517
+        },
+        {
+          "target": "PlayerTests",
+          "stage": "test",
+          "passed": true,
+          "exit_code": 0,
+          "output": "PASS: sprinting stops for overshoot and exact-zero stamina depletion\n",
+          "seconds": 0.004
+        },
+        {
+          "target": "TrainingDummyTests",
+          "stage": "build",
+          "passed": true,
+          "exit_code": 0,
+          "output": "",
+          "seconds": 0.466
+        },
+        {
+          "target": "TrainingDummyTests",
+          "stage": "test",
+          "passed": true,
+          "exit_code": 0,
+          "output": "PASS: training dummy respawn and damage behavior\n",
+          "seconds": 0.009
+        },
+        {
+          "target": "CombatSystemTests",
+          "stage": "build",
+          "passed": true,
+          "exit_code": 0,
+          "output": "",
+          "seconds": 0.516
+        },
+        {
+          "target": "CombatSystemTests",
+          "stage": "test",
+          "passed": true,
+          "exit_code": 0,
+          "output": "CombatSystem tests passed.\n",
+          "seconds": 0.004
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "step": 1,
+      "done_reason": "stop",
+      "generated_tokens": 10,
+      "prompt_tokens": 123,
+      "tool": "read"
+    },
+    {
+      "step": 2,
+      "done_reason": "stop",
+      "generated_tokens": 10,
+      "prompt_tokens": 123,
+      "tool": "apply_patch"
+    },
+    {
+      "step": 3,
+      "done_reason": "stop",
+      "generated_tokens": 10,
+      "prompt_tokens": 123,
+      "tool": "read"
+    },
+    {
+      "step": 4,
+      "done_reason": "stop",
+      "generated_tokens": 10,
+      "prompt_tokens": 123,
+      "tool": "apply_patch"
+    }
+  ],
+  "rollback_errors": [],
+  "answer": "",
+  "wall_seconds": 7.573,
+  "generation_tokens_per_second": null,
+  "provenance": "Scripted model responses; real Git, g++ and test executables. Model token counters are synthetic; do not interpret them as inference measurements."
+}

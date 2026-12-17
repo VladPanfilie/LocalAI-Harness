@@ -1,0 +1,22 @@
+{
+  "workspace": "workspace",
+  "model": "gemma4:e4b",
+  "compiler": "g++",
+  "editable": ["Weapon.cpp", "Weapon.h", "Player.cpp", "Player.h", "TrainingDummy.cpp", "TrainingDummy.h", "CombatSystem.cpp", "CombatSystem.h"],
+  "targets": [
+    {"name": "WeaponTests", "sources": ["Weapon.cpp", "WeaponTests.cpp"]},
+    {"name": "PlayerTests", "sources": ["Player.cpp", "PlayerTests.cpp"]},
+    {"name": "TrainingDummyTests", "sources": ["TrainingDummy.cpp", "TrainingDummyTests.cpp"]},
+    {"name": "CombatSystemTests", "sources": ["Weapon.cpp", "TrainingDummy.cpp", "CombatSystem.cpp", "CombatSystemTests.cpp"]}
+  ],
+  "max_steps": 18,
+  "max_repairs": 2,
+  "predict": 1000,
+  "repair_predict": 1800,
+  "context": 8192,
+  "total_generation": 10000,
+  "keep_alive": "30m",
+  "http_timeout": 180,
+  "build_timeout": 30,
+  "test_timeout": 10
+}

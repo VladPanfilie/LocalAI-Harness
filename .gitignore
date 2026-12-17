@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.exe
+*.o
+.localai_build/
+.venv/
+runs/
+config.local.json
+core
+core.*

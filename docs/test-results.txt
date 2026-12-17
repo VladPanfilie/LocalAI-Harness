@@ -1,0 +1,24 @@
+LocalAI v0.6.0 — automated harness validation
+Python 3.12.16 / Linux / g++ 14.2.0 / Git 2.56.1
+Scripted model responses; no live inference benchmark.
+
+test_all_fixtures_detect_and_repair (test_harness.Fixture.test_all_fixtures_detect_and_repair) ... ok
+test_compile_failure_repair (test_harness.Fixture.test_compile_failure_repair) ... ok
+test_dirty_workspace_rejected (test_harness.Fixture.test_dirty_workspace_rejected) ... ok
+test_exact_fresh_read (test_harness.Fixture.test_exact_fresh_read) ... ok
+test_external_edit_not_overwritten (test_harness.Fixture.test_external_edit_not_overwritten) ... ok
+test_failed_patch_rolled_back (test_harness.Fixture.test_failed_patch_rolled_back) ... ok
+test_generation_budget (test_harness.Fixture.test_generation_budget) ... ok
+test_multi_action_rejected (test_harness.Fixture.test_multi_action_rejected) ... ok
+test_native_http_payload (test_harness.Fixture.test_native_http_payload) ... ok
+test_no_action_bounded (test_harness.Fixture.test_no_action_bounded) ... ok
+test_read_only_agent (test_harness.Fixture.test_read_only_agent) ... ok
+test_read_only_and_allowlist (test_harness.Fixture.test_read_only_and_allowlist) ... ok
+test_staged_change_detected (test_harness.Fixture.test_staged_change_detected) ... ok
+test_timeout (test_harness.Fixture.test_timeout) ... ok
+test_verified_repair (test_harness.Fixture.test_verified_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 50.074s
+
+OK
