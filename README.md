@@ -155,6 +155,4 @@ config.example.json   Example user-owned target configuration
 4. Experiment with planner/worker routing and separate verification/repair contracts.
 5. Explore safe integration with Unreal Engine build and automation tools.
 
-## License
 
-License selection is pending the repository owner's review. No redistribution license is asserted by this release candidate.
